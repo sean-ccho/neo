@@ -13,12 +13,12 @@ from monitor.filter import is_within_days
 
 logger = logging.getLogger(__name__)
 
+# 주의: 브라우저 UA(Mozilla/... Chrome/...)로 위장하면 Cloudflare가 python requests의
+# TLS 지문과 불일치를 감지해 520/403으로 차단한다 (2026-08 이후 보도자료 수집이 이 때문에 멈췄음).
+# 브라우저가 아님을 밝히는 단순한 UA는 정상적으로 200을 받는다.
 HEADERS = {
-    "User-Agent": (
-        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-        "AppleWebKit/537.36 (KHTML, like Gecko) "
-        "Chrome/124.0.0.0 Safari/537.36"
-    ),
+    "User-Agent": "NeoBatteryMonitor/1.0",
+    "Accept-Language": "en-US,en;q=0.9",
 }
 
 NEWS_RELEASES_API = "https://neobatterymaterials.com/wp-json/pad-news/v1/releases/"
@@ -38,12 +38,9 @@ WATCHED_PAGES = {
 # ---------------------------------------------------------------------------
 
 def fetch_news_releases() -> list[dict]:
-    try:
-        resp = requests.get(NEWS_RELEASES_API, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-    except requests.exceptions.RequestException as e:
-        logger.warning("NBM news releases fetch failed: %s", e)
-        return []
+    """실패 시 예외를 던진다 (호출자가 연속 실패를 추적해 알림)."""
+    resp = requests.get(NEWS_RELEASES_API, headers=HEADERS, timeout=15)
+    resp.raise_for_status()
 
     items = []
     for raw in resp.json().get("items", []):
@@ -65,12 +62,9 @@ def fetch_news_releases() -> list[dict]:
 
 
 def fetch_media_coverage() -> list[dict]:
-    try:
-        resp = requests.get(MEDIA_COVERAGE_URL, headers=HEADERS, timeout=15)
-        resp.raise_for_status()
-    except requests.exceptions.RequestException as e:
-        logger.warning("NBM media coverage fetch failed: %s", e)
-        return []
+    """실패 시 예외를 던진다 (호출자가 연속 실패를 추적해 알림)."""
+    resp = requests.get(MEDIA_COVERAGE_URL, headers=HEADERS, timeout=15)
+    resp.raise_for_status()
 
     soup = BeautifulSoup(resp.content, "html.parser")
     items = []
@@ -106,16 +100,6 @@ def fetch_media_coverage() -> list[dict]:
     items = [item for item in items if is_within_days(item["pub_date"], days=7)]
     logger.info("NBM media coverage: %d items within 7 days", len(items))
     return items
-
-
-def fetch_new_content() -> list[dict]:
-    seen_guids: set[str] = set()
-    combined = []
-    for item in fetch_news_releases() + fetch_media_coverage():
-        if item["guid"] not in seen_guids:
-            seen_guids.add(item["guid"])
-            combined.append(item)
-    return combined
 
 
 # ---------------------------------------------------------------------------
@@ -205,8 +189,9 @@ def _build_diff_html(old_text: str, new_text: str, max_lines: int = 60) -> str:
 
     # 너무 길면 잘라냄
     if len(diff) > max_lines:
+        omitted = len(diff) - max_lines
         diff = diff[:max_lines]
-        diff.append(f"... (이하 {len(diff) - max_lines}줄 생략)")
+        diff.append(f" ... (이하 {omitted}줄 생략)")
 
     rows = []
     for line in diff:
@@ -248,11 +233,13 @@ def check_page_changes(seen_hashes: dict) -> list[dict]:
     Mutates seen_hashes in-place so caller can persist the updated state.
     """
     changed = []
+    failed = 0
     now = datetime.now(timezone.utc).isoformat()
 
     for name, url in WATCHED_PAGES.items():
         current_text = _extract_page_text(url)
         if current_text is None:
+            failed += 1
             continue
 
         current_hash = _text_to_hash(current_text)
@@ -279,4 +266,6 @@ def check_page_changes(seen_hashes: dict) -> list[dict]:
         else:
             logger.info("NBM page unchanged: %s", name)
 
+    if failed == len(WATCHED_PAGES):
+        raise RuntimeError("감시 중인 모든 페이지를 가져오지 못함 (봇 차단 또는 사이트 장애)")
     return changed

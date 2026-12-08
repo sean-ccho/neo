@@ -1,23 +1,92 @@
 import re
 from datetime import datetime, timedelta, timezone
 
-REQUIRED_KEYWORDS = [
-    "네오배터리머티리얼즈",
-    "neo battery materials",
-]
+# 키워드는 띄어쓰기·문장부호를 없앤 형태로 비교한다 ("네오 배터리 머티리얼즈", "NEO배터리머티리얼즈" 등)
+
+# 회사 정식 명칭: 있으면 무조건 관련 기사
+COMPANY_NAMES = ["네오배터리머티리얼즈", "neo배터리머티리얼즈", "neobatterymaterials"]
+
+# 약칭: 다른 뜻으로도 쓰여서(맥북 네오, 자전거 등) 제외어 검사를 거친다
+SHORT_NAMES_KO = ["네오배터리", "네오베터리", "neo배터리"]
+# 영문 약칭은 대문자 B로 고유명사처럼 쓴 경우만 ("Edge 70 Neo battery life" 같은 기기 리뷰 제외)
+_SHORT_NAME_EN_RE = re.compile(r"\b(?:NEO|Neo)[\s-]?Battery\b")
+# 이름에 "Neo"가 들어간 기기들 (Google News "NEO Battery" 검색에 섞여 나옴) — 제목에만 적용
+_DEVICE_RE = re.compile(
+    r"\b(?:macbook|motorola|moto|dji|galaxy|iqoo|realme|vivo|oppo|oneplus|xiaomi|redmi|poco|"
+    r"huawei|pixel|iphone|ipad|xperia|nokia|tecno|infinix|fosi|smartphone|phone|laptop|"
+    r"earbuds|headphones?|tablet|smartwatch|e-?bike|scooter)\b",
+    re.I,
+)
 
 BLOCKLIST = [
     "맥북", "macbook", "mac book", "자전거", "소셜라이딩",
     "치과", "dental", "doctus", "덴티미", "보조배터리",
 ]
 
+# 대표 이름: 동명이인(KAIST 출신 방송인 허성범 등)이 많아 사업 관련 단어가 함께 있을 때만
+CEO_NAMES = ["허성범", "spencerhuh"]
+# 주의: "전지"는 넣지 않는다 — 방송인 허성범이 출연한 '전지적 참견 시점' 기사가 걸림
+CEO_CONTEXT = ["배터리", "battery", "음극", "anode", "실리콘", "silicon", "드론", "drone",
+               "방산", "defen", "이차전지", "파운드리", "foundry", "전극", "논차이나", "ndaa", "nbm"]
+
+
+def _compact(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text.lower())
+
+
+# Yahoo Finance / TradingView 등의 주식 시세·재무 데이터 페이지 (뉴스가 아님)
+#   "NEO Battery Materials Ltd (1BC.HM) options chain"
+#   "NEO Battery Materials Ltd. (NBMFF) Analyst Insights, Price Targets & Recommendations"
+#   "1BC.HA interactive stock chart | NEO Battery Materials Ltd. R stock"
+#   "Debt to assets ratio of NEO Battery Materials Ltd – DUS:1BC"
+# "(NBM) Wins Korean Defense Battery Contract" 처럼 티커 뒤에 동사가 오는 실제 뉴스는 통과한다.
+_QUOTE_PAGE_RE = re.compile(
+    r"\([A-Z0-9]{2,6}(?:\.[A-Z]{1,3})?\)\s*"
+    r"(?:stock\s+(?:price|major|historical|forum)|company\s+profile|latest\s+(?:stock|press)|"
+    r"recent\s+insider|insider\s+(?:transactions|ownership)|options\s+chain|balance\s+sheet|"
+    r"income\s+statement|cash\s+flow|valuation|analyst\s+(?:ratings|insights)|"
+    r"interactive\s+(?:stock\s+)?chart|seasonal\s+returns|major\s+holders|"
+    r"historical\s+(?:prices|data)|key\s+statistics|financials|profile|statistics)"
+    r"|^[A-Z0-9]{2,6}\.[A-Z]{1,3}\s"
+    r"|\s[–—-]\s[A-Z]{2,5}:[A-Z0-9]{2,6}$",
+    re.I,
+)
+
+# 사진 캡션이 기사처럼 색인된 경우: "사진 왼쪽부터 ... 대표"
+_PHOTO_CAPTION_RE = re.compile(r"^\W*(?:사진\s*)?(?:왼쪽|오른쪽)(?:부터|에서)")
+
+
+def strip_source_suffix(title: str) -> str:
+    """Google News 제목 끝의 " - 언론사명"을 제거한다."""
+    head, sep, tail = title.rpartition(" - ")
+    if sep and head and len(tail) <= 40:
+        return head.strip()
+    return title
+
+
+def is_junk(title: str) -> bool:
+    title = title.strip()
+    candidates = {title, strip_source_suffix(title)}
+    return any(_QUOTE_PAGE_RE.search(t) or _PHOTO_CAPTION_RE.search(t) for t in candidates)
+
 
 def is_relevant(title: str, description: str = "") -> bool:
-    combined = (title + " " + description).lower()
-    if any(kw.lower() in combined for kw in REQUIRED_KEYWORDS):
+    if is_junk(title):
+        return False
+    raw = title + " " + description
+    text = _compact(raw)
+
+    if any(name in text for name in COMPANY_NAMES):
         return True
-    if "네오배터리" in combined:
-        return not any(bl.lower() in combined for bl in BLOCKLIST)
+
+    if any(bl in raw.lower() for bl in BLOCKLIST):
+        return False
+    if any(name in text for name in SHORT_NAMES_KO):
+        return True
+    if _SHORT_NAME_EN_RE.search(raw) and not _DEVICE_RE.search(title):
+        return True
+    if any(name in text for name in CEO_NAMES):
+        return any(word in text for word in CEO_CONTEXT)
     return False
 
 

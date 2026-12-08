@@ -24,14 +24,23 @@ def search_videos(api_key: str, max_results: int = 10) -> list[dict]:
 
     seen_video_ids: set[str] = set()
     all_items: list[dict] = []
+    errors: list[str] = []
 
     for query in QUERIES:
-        items = _search_query(api_key, query, published_after, max_results)
+        try:
+            items = _search_query(api_key, query, published_after, max_results)
+        except Exception as e:
+            logger.warning("YouTube query '%s' failed: %s", query, e)
+            errors.append(str(e))
+            continue
         for item in items:
             vid = item["video_id"]
             if vid not in seen_video_ids:
                 seen_video_ids.add(vid)
                 all_items.append(item)
+
+    if len(errors) == len(QUERIES):
+        raise RuntimeError(f"모든 쿼리 실패: {errors[0]}")
 
     hydrated = _hydrate_videos(api_key, all_items)
 
@@ -114,24 +123,9 @@ def _search_query(
         "key": api_key,
     }
 
-    try:
-        resp = requests.get(YOUTUBE_SEARCH_URL, params=params, timeout=15)
-    except requests.exceptions.RequestException as e:
-        logger.warning("Network error querying YouTube for '%s': %s", query, e)
-        return []
-
-    if resp.status_code == 403:
-        data = resp.json()
-        errors = data.get("error", {}).get("errors", [])
-        if any(e.get("reason") == "quotaExceeded" for e in errors):
-            logger.warning("YouTube API quota exceeded — skipping remaining queries")
-            return []
-        logger.warning("YouTube API returned 403 for query '%s': %s", query, resp.text[:200])
-        return []
-
+    resp = requests.get(YOUTUBE_SEARCH_URL, params=params, timeout=15)
     if not resp.ok:
-        logger.warning("YouTube API error %d for query '%s'", resp.status_code, query)
-        return []
+        raise RuntimeError(f"YouTube API {resp.status_code}: {resp.text[:200]}")
 
     data = resp.json()
     items = []

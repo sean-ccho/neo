@@ -12,6 +12,11 @@ on:
     - cron: '0 5 * * *'    # 12:00 AM EST (midnight)
   workflow_dispatch:        # Allow manual trigger for testing
 
+# 수동 실행과 예약 실행이 겹쳐 state 커밋이 충돌하지 않도록 한 번에 하나만 실행
+concurrency:
+  group: neo-battery-monitor
+  cancel-in-progress: false
+
 jobs:
   monitor:
     runs-on: ubuntu-latest
@@ -49,5 +54,11 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add state/seen_items.json
-          git diff --cached --quiet || git commit -m "chore: update seen_items state [skip ci]"
-          git push
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update seen_items state [skip ci]"
+          # 실행 중에 다른 커밋이 push됐어도 state가 유실되지 않도록 rebase 후 재시도
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push && exit 0
+            sleep 5
+          done
+          exit 1
