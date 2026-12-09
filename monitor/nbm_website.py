@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 
 import requests
 from bs4 import BeautifulSoup
-from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 
 from monitor.filter import is_within_days
 
@@ -114,31 +113,20 @@ _CF_PATTERNS = re.compile(
 
 
 def _extract_page_text(url: str) -> str | None:
-    """Playwright으로 JS 렌더링된 페이지에서 동적 노이즈를 제거한 정규화 텍스트를 반환한다.
+    """페이지에서 동적 노이즈를 제거한 정규화 텍스트를 반환한다.
 
+    브라우저(Playwright) 대신 requests를 쓴다: GitHub Actions에서는 헤드리스 브라우저가
+    Cloudflare에 막히지만, 브라우저가 아님을 밝힌 UA의 requests는 통과한다.
+    (페이지는 서버에서 렌더링되므로 추출 결과는 Playwright 때와 동일함을 확인했다.)
     Cloudflare 봇 방지 인터스티셜이 감지되면 None을 반환하여 오탐을 방지한다.
     """
     try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch(headless=True)
-            page = browser.new_page(
-                extra_http_headers={
-                    "Accept-Language": "en-US,en;q=0.9",
-                    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                }
-            )
-            try:
-                page.goto(url, timeout=30000)
-                page.wait_for_load_state("networkidle", timeout=20000)
-            except PlaywrightTimeoutError:
-                logger.warning("NBM page load timed out (%s), using partial content", url)
-
-            html_content = page.content()
-            page.close()
-            browser.close()
-    except Exception as e:
+        resp = requests.get(url, headers=HEADERS, timeout=20)
+        resp.raise_for_status()
+    except requests.exceptions.RequestException as e:
         logger.warning("NBM page fetch failed (%s): %s", url, e)
         return None
+    html_content = resp.content
 
     soup = BeautifulSoup(html_content, "html.parser")
 

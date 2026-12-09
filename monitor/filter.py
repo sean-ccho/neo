@@ -1,20 +1,21 @@
 import re
 from datetime import datetime, timedelta, timezone
 
-# 키워드는 띄어쓰기·문장부호를 없앤 형태로 비교한다 ("네오 배터리 머티리얼즈", "NEO배터리머티리얼즈" 등)
-
-# 회사 정식 명칭: 있으면 무조건 관련 기사
+# 회사 정식 명칭: 있으면 무조건 관련 기사.
+# 띄어쓰기·문장부호를 없앤 형태로 비교한다 ("네오 배터리 머티리얼즈", "NEO배터리머티리얼즈" 등)
 COMPANY_NAMES = ["네오배터리머티리얼즈", "neo배터리머티리얼즈", "neobatterymaterials"]
 
-# 약칭: 다른 뜻으로도 쓰여서(맥북 네오, 자전거 등) 제외어 검사를 거친다
-SHORT_NAMES_KO = ["네오배터리", "네오베터리", "neo배터리"]
+# 약칭: 다른 뜻으로도 쓰여서(맥북 네오, REDMI Headphones Neo 등) 제외어·기기명 검사를 거친다.
+# 문장부호를 건너뛰면 "Headphones Neo – 배터리 잔량"이 걸리므로 띄어쓰기 한 칸만 허용한다.
+_SHORT_NAME_KO_RE = re.compile(r"네오\s?[배베]터리|NEO\s?배터리", re.I)
 # 영문 약칭은 대문자 B로 고유명사처럼 쓴 경우만 ("Edge 70 Neo battery life" 같은 기기 리뷰 제외)
 _SHORT_NAME_EN_RE = re.compile(r"\b(?:NEO|Neo)[\s-]?Battery\b")
-# 이름에 "Neo"가 들어간 기기들 (Google News "NEO Battery" 검색에 섞여 나옴) — 제목에만 적용
+# 이름에 "Neo"가 들어간 기기들 — 약칭으로 매칭됐을 때 제목에 있으면 제외
 _DEVICE_RE = re.compile(
     r"\b(?:macbook|motorola|moto|dji|galaxy|iqoo|realme|vivo|oppo|oneplus|xiaomi|redmi|poco|"
     r"huawei|pixel|iphone|ipad|xperia|nokia|tecno|infinix|fosi|smartphone|phone|laptop|"
-    r"earbuds|headphones?|tablet|smartwatch|e-?bike|scooter)\b",
+    r"earbuds|headphones?|tablet|smartwatch|e-?bike|scooter)\b"
+    r"|헤드폰|이어폰|이어버드|스마트폰|휴대폰|갤럭시|아이폰|아이패드|레드미|샤오미|노트북|태블릿|스마트워치",
     re.I,
 )
 
@@ -81,9 +82,7 @@ def is_relevant(title: str, description: str = "") -> bool:
 
     if any(bl in raw.lower() for bl in BLOCKLIST):
         return False
-    if any(name in text for name in SHORT_NAMES_KO):
-        return True
-    if _SHORT_NAME_EN_RE.search(raw) and not _DEVICE_RE.search(title):
+    if (_SHORT_NAME_KO_RE.search(raw) or _SHORT_NAME_EN_RE.search(raw)) and not _DEVICE_RE.search(title):
         return True
     if any(name in text for name in CEO_NAMES):
         return any(word in text for word in CEO_CONTEXT)

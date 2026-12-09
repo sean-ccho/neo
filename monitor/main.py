@@ -29,6 +29,7 @@ MENTION_MAX_WAIT = timedelta(days=3)
 
 def _run(name: str, fn: Callable, health: dict):
     """fn을 실행하고 연속 실패 횟수를 health에 기록한다. 실패하면 None을 반환한다."""
+    _ran.add(name)
     try:
         result = fn()
     except Exception as e:
@@ -41,6 +42,9 @@ def _run(name: str, fn: Callable, health: dict):
         logger.info("%s recovered after %d failures", name, health[name]["fails"])
         del health[name]
     return result
+
+
+_ran: set[str] = set()
 
 
 def _health_alerts(health: dict) -> list[dict]:
@@ -62,6 +66,7 @@ def main() -> int:
         logger.error("Missing required env vars: GMAIL_USER, GMAIL_APP_PASSWORD, NOTIFY_EMAIL")
         return 1
 
+    _ran.clear()
     seen = state.load_state(str(STATE_PATH))
     health = seen["health"]
 
@@ -120,6 +125,9 @@ def main() -> int:
     else:
         logger.warning("YOUTUBE_API_KEY not set — skipping YouTube")
 
+    # 이번에 실행하지 않은 소스(삭제·이름 변경·키 미설정)의 오류 기록은 지운다
+    for name in [n for n in health if n not in _ran]:
+        del health[name]
     alerts = _health_alerts(health)
     total_new = sum(len(v) for v in new_items.values())
 
