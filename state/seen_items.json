@@ -2317,7 +2317,7 @@
   },
   "health": {
     "NBM 웹페이지 변경 감지": {
-      "fails": 5,
+      "fails": 6,
       "last_error": "RuntimeError: 감시 중인 모든 페이지를 가져오지 못함 (봇 차단 또는 사이트 장애)"
     }
   },
