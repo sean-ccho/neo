@@ -2359,6 +2359,15 @@
       "first_seen": "2026-12-11T04:11:01.564905+00:00"
     }
   },
-  "health": {},
+  "health": {
+    "NBM 보도자료": {
+      "fails": 1,
+      "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "NBM 웹페이지 변경 감지": {
+      "fails": 1,
+      "last_error": "RuntimeError: 감시 중인 모든 페이지를 가져오지 못함 (봇 차단 또는 사이트 장애)"
+    }
+  },
   "pending_mentions": {}
 }
