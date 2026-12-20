@@ -2452,8 +2452,26 @@
       "pub_date": "2026-12-18T11:56:00+00:00",
       "description": "NEO Battery (TSXV:NBM) Lands Korean Drone Battery Pack Offtakes Kalkine Media",
       "first_seen": "2026-12-18T16:37:54.155377+00:00"
+    },
+    "CBMixgFBVV95cUxNS3hQT202ajdLNk5INHJabFdvMTZaYkp1R3pOdHExN0dtUy01aUNnRElqZU1UakdJTW5sTXNlR29rVTh4MHdOY1lOZ3JoV3d4b0NhbFhWdzZwUDFjUUs0VFdyRVZzY3dNRUVRTzd3MUpaaDRZSklrQ0tDWWl3WTZXbDE0cndTdHBMMmNvaFRsUVk2dWQyXzVTbzVLRlhkRTRKYTZOeXVHM0VFN0RJYlB1Z0hsOUZtWlpfd0VpNVBiR0pfNk1tU0E": {
+      "guid": "CBMixgFBVV95cUxNS3hQT202ajdLNk5INHJabFdvMTZaYkp1R3pOdHExN0dtUy01aUNnRElqZU1UakdJTW5sTXNlR29rVTh4MHdOY1lOZ3JoV3d4b0NhbFhWdzZwUDFjUUs0VFdyRVZzY3dNRUVRTzd3MUpaaDRZSklrQ0tDWWl3WTZXbDE0cndTdHBMMmNvaFRsUVk2dWQyXzVTbzVLRlhkRTRKYTZOeXVHM0VFN0RJYlB1Z0hsOUZtWlpfd0VpNVBiR0pfNk1tU0E",
+      "title": "NBMFF - NEO Battery Materials Ltd. | News",
+      "source": "OTC Markets",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNS3hQT202ajdLNk5INHJabFdvMTZaYkp1R3pOdHExN0dtUy01aUNnRElqZU1UakdJTW5sTXNlR29rVTh4MHdOY1lOZ3JoV3d4b0NhbFhWdzZwUDFjUUs0VFdyRVZzY3dNRUVRTzd3MUpaaDRZSklrQ0tDWWl3WTZXbDE0cndTdHBMMmNvaFRsUVk2dWQyXzVTbzVLRlhkRTRKYTZOeXVHM0VFN0RJYlB1Z0hsOUZtWlpfd0VpNVBiR0pfNk1tU0E?oc=5",
+      "pub_date": "2026-12-18T08:00:00+00:00",
+      "description": "NBMFF - NEO Battery Materials Ltd. | News OTC Markets",
+      "first_seen": "2026-12-20T10:42:00.506310+00:00"
     }
   },
-  "health": {},
+  "health": {
+    "NBM 보도자료": {
+      "fails": 1,
+      "last_error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
+    },
+    "NBM 웹페이지 변경 감지": {
+      "fails": 1,
+      "last_error": "RuntimeError: 감시 중인 모든 페이지를 가져오지 못함 (봇 차단 또는 사이트 장애)"
+    }
+  },
   "pending_mentions": {}
 }
