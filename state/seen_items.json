@@ -547,6 +547,26 @@
       "match": "body",
       "excerpt": "이에 충남대가 주관한 소재·부품·장비 특별 세션에서는 육군군수사령부와 충남대, 네오배터리머티리얼즈, 사성파워, 씽크포비엘 등이 참가해 군사용 로봇과 차세대 전원 기술, 국방 AI의 신뢰성 확보 등…",
       "first_seen": "2026-12-08T11:31:12.342177+00:00"
+    },
+    "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search": {
+      "guid": "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search",
+      "title": "예산 1.2조·투자 6천억 '역대 최대'… 김제시, 2026년 거침없는 질주",
+      "link": "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search",
+      "pub_date": "2026-12-24",
+      "description": "",
+      "match": "body",
+      "excerpt": "여기에 차세대 배터리 기업인 네오배터리머티리얼즈코리아㈜와 동원로엑스㈜ 등의 합류 월촌농공단지 리모델링 사업의 산업통상부 장관상 수상까지 더해지며…",
+      "first_seen": "2026-12-24T06:54:57.602687+00:00"
+    },
+    "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778": {
+      "guid": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778",
+      "title": "지평선 너머 새만금까지…김제의 성장, 시민의 일상으로",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778",
+      "pub_date": "2026-12-24",
+      "description": "",
+      "match": "body",
+      "excerpt": "네오배터리머티리얼즈코리아와 동원로엑스 등을 유치하며 산업구조 다변화에도 나섰다. 이를 통해 409명의 신규 고용 창출…",
+      "first_seen": "2026-12-24T06:54:57.602687+00:00"
     }
   },
   "nbm": {
@@ -2482,5 +2502,26 @@
     }
   },
   "health": {},
-  "pending_mentions": {}
+  "pending_mentions": {
+    "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search": {
+      "guid": "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search",
+      "title": "예산 1.2조·투자 6천억 '역대 최대'… 김제시, 2026년 거침없는 질주",
+      "link": "https://www.pressian.com/pages/articles/2026122414571402791?utm_source=naver&utm_medium=search",
+      "pub_date": "2026-12-24",
+      "description": "",
+      "match": "body",
+      "excerpt": "여기에 차세대 배터리 기업인 네오배터리머티리얼즈코리아㈜와 동원로엑스㈜ 등의 합류 월촌농공단지 리모델링 사업의 산업통상부 장관상 수상까지 더해지며…",
+      "queued_at": "2026-12-24T06:54:57.602749+00:00"
+    },
+    "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778": {
+      "guid": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778",
+      "title": "지평선 너머 새만금까지…김제의 성장, 시민의 일상으로",
+      "link": "https://www.thefairnews.co.kr/news/articleView.html?idxno=98778",
+      "pub_date": "2026-12-24",
+      "description": "",
+      "match": "body",
+      "excerpt": "네오배터리머티리얼즈코리아와 동원로엑스 등을 유치하며 산업구조 다변화에도 나섰다. 이를 통해 409명의 신규 고용 창출…",
+      "queued_at": "2026-12-24T06:54:57.602749+00:00"
+    }
+  }
 }
