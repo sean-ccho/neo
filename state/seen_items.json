@@ -797,6 +797,46 @@
       "match": "body",
       "excerpt": "앞서 고려아연은 지난 1월 네오배터리머터리얼즈코리아, 태성과 손잡고 복합동박 개발에 나선 바 있다. 아울러 산업용 드론 전문기업 아이온과 드론…",
       "first_seen": "2026-12-29T10:29:06.295067+00:00"
+    },
+    "https://www.ulsanpress.net/news/articleView.html?idxno=589988": {
+      "guid": "https://www.ulsanpress.net/news/articleView.html?idxno=589988",
+      "title": "고려아연, 차세대 배터리소재 개발 산업용 드론 적용 온산서 현장실증",
+      "link": "https://www.ulsanpress.net/news/articleView.html?idxno=589988",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "앞서 고려아연은 지난 1월 네오배터리머티리얼즈코리아, 태성과 복합동박 개발을 위한 업무협약을 체결했다. 고려아연은 스퍼터링 기술을 활용한 소재…",
+      "first_seen": "2026-12-29T13:25:12.482230+00:00"
+    },
+    "https://www.m-i.kr/news/articleView.html?idxno=2036511": {
+      "guid": "https://www.m-i.kr/news/articleView.html?idxno=2036511",
+      "title": "고려아연, 온산제련소서 드론 배터리 실증…복합동박 상용화 점검",
+      "link": "https://www.m-i.kr/news/articleView.html?idxno=2036511",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "고려아연은 지난 1월 태성, 네오배터리머티리얼즈코리아와 협약을 맺고 소재부터 배터리 제작까지 공동 개발했다. 고려아연과 태성이 복합동박 제조 공정…",
+      "first_seen": "2026-12-29T13:25:12.482230+00:00"
+    },
+    "https://www.gukjenews.com/news/articleView.html?idxno=3795949": {
+      "guid": "https://www.gukjenews.com/news/articleView.html?idxno=3795949",
+      "title": "고려아연, '복합동박 배터리 드론' 개발…이르면 다음달 비행 시연",
+      "link": "https://www.gukjenews.com/news/articleView.html?idxno=3795949",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "지난 1월 28일, 고려아연은 온산제련소에서 네오배터리머티리얼즈코리아, 태성과 함께 드론·로봇용 복합동박 탑재 고성능 배터리 기술 개발을 위한 업무협약을 체결했다…",
+      "first_seen": "2026-12-29T13:25:12.482230+00:00"
+    },
+    "http://www.breaknews.com/1265243": {
+      "guid": "http://www.breaknews.com/1265243",
+      "title": "고려아연, 차세대 배터리 소재 '복합동박' 개발..산업용 드론에 적용",
+      "link": "http://www.breaknews.com/1265243",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "고려아연은 지난 1월 28일 온산제련소에서 네오배터리머티리얼즈코리아, 태성과 '드론·로봇용 복합동박 탑재 고성능 배터리 기술 개발'을 위한 업무협약(MOU)을…",
+      "first_seen": "2026-12-29T13:25:12.482230+00:00"
     }
   },
   "nbm": {
@@ -2872,6 +2912,36 @@
       "match": "body",
       "excerpt": "…는 하락했다. 고려아연은 같은 날 복합동박을 적용한 배터리를 산업용 드론에 탑재하겠다고 밝혔다. 지난 1월 네오배터리머티리얼즈코리아·태성과 체결한 업무협약 이후 시제품을 개발했고, 온산제련소에서 실증한다는 계획이다. kdf＠…",
       "queued_at": "2026-12-29T10:29:06.295113+00:00"
+    },
+    "https://www.ulsanpress.net/news/articleView.html?idxno=589988": {
+      "guid": "https://www.ulsanpress.net/news/articleView.html?idxno=589988",
+      "title": "고려아연, 차세대 배터리소재 개발 산업용 드론 적용 온산서 현장실증",
+      "link": "https://www.ulsanpress.net/news/articleView.html?idxno=589988",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "앞서 고려아연은 지난 1월 네오배터리머티리얼즈코리아, 태성과 복합동박 개발을 위한 업무협약을 체결했다. 고려아연은 스퍼터링 기술을 활용한 소재…",
+      "queued_at": "2026-12-29T13:25:12.482279+00:00"
+    },
+    "https://www.m-i.kr/news/articleView.html?idxno=2036511": {
+      "guid": "https://www.m-i.kr/news/articleView.html?idxno=2036511",
+      "title": "고려아연, 온산제련소서 드론 배터리 실증…복합동박 상용화 점검",
+      "link": "https://www.m-i.kr/news/articleView.html?idxno=2036511",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "고려아연은 지난 1월 태성, 네오배터리머티리얼즈코리아와 협약을 맺고 소재부터 배터리 제작까지 공동 개발했다. 고려아연과 태성이 복합동박 제조 공정…",
+      "queued_at": "2026-12-29T13:25:12.482279+00:00"
+    },
+    "https://www.gukjenews.com/news/articleView.html?idxno=3795949": {
+      "guid": "https://www.gukjenews.com/news/articleView.html?idxno=3795949",
+      "title": "고려아연, '복합동박 배터리 드론' 개발…이르면 다음달 비행 시연",
+      "link": "https://www.gukjenews.com/news/articleView.html?idxno=3795949",
+      "pub_date": "2026-12-29",
+      "description": "",
+      "match": "body",
+      "excerpt": "지난 1월 28일, 고려아연은 온산제련소에서 네오배터리머티리얼즈코리아, 태성과 함께 드론·로봇용 복합동박 탑재 고성능 배터리 기술 개발을 위한 업무협약을 체결했다…",
+      "queued_at": "2026-12-29T13:25:12.482279+00:00"
     }
   }
 }
