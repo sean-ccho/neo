@@ -907,6 +907,26 @@
       "match": "body",
       "excerpt": "한편, 고려아연은 최근 복합동박을 적용한 배터리와 산업용 드론 시제품을 개발했다. 지난 1월 네오배터리머티리얼즈코리아, 태성과 공동 기술개발을 위한 업무협약을 맺은 지 1년도 채 되지 않아 소재 개발부터 배터리…",
       "first_seen": "2026-12-30T01:46:38.258688+00:00"
+    },
+    "https://www.lcnews.co.kr/news/articleView.html?idxno=213803": {
+      "guid": "https://www.lcnews.co.kr/news/articleView.html?idxno=213803",
+      "title": "고려아연, 그린수소 공급망 기술 확보 & '복합동박' 드론 실증",
+      "link": "https://www.lcnews.co.kr/news/articleView.html?idxno=213803",
+      "pub_date": "",
+      "description": "",
+      "match": "body",
+      "excerpt": "지난 1월 네오배터리머티리얼즈코리아, 태성과 업무협약을 맺고 공동 개발에 착수한 지 1년도 채 되지 않아 거둔 성과다. 복합동박…",
+      "first_seen": "2026-12-30T07:29:49.787256+00:00"
+    },
+    "http://www.the-biz.co.kr/news/articleView.html?idxno=734364": {
+      "guid": "http://www.the-biz.co.kr/news/articleView.html?idxno=734364",
+      "title": "드론·로봇으로 눈 돌린 고려아연… 복합동박에 주목하는 이유",
+      "link": "http://www.the-biz.co.kr/news/articleView.html?idxno=734364",
+      "pub_date": "",
+      "description": "",
+      "match": "body",
+      "excerpt": "올 초 네오배터리머티리얼즈코리아, 태성과 공동 기술개발에 착수한 지 약 11개월 만이다. 내년 초 온산제련소에서 시험 비행을…",
+      "first_seen": "2026-12-30T07:29:49.787256+00:00"
     }
   },
   "nbm": {
@@ -3052,6 +3072,26 @@
       "match": "body",
       "excerpt": "한편, 고려아연은 최근 복합동박을 적용한 배터리와 산업용 드론 시제품을 개발했다. 지난 1월 네오배터리머티리얼즈코리아, 태성과 공동 기술개발을 위한 업무협약을 맺은 지 1년도 채 되지 않아 소재 개발부터 배터리…",
       "queued_at": "2026-12-30T01:46:38.258724+00:00"
+    },
+    "https://www.lcnews.co.kr/news/articleView.html?idxno=213803": {
+      "guid": "https://www.lcnews.co.kr/news/articleView.html?idxno=213803",
+      "title": "고려아연, 그린수소 공급망 기술 확보 & '복합동박' 드론 실증",
+      "link": "https://www.lcnews.co.kr/news/articleView.html?idxno=213803",
+      "pub_date": "",
+      "description": "",
+      "match": "body",
+      "excerpt": "지난 1월 네오배터리머티리얼즈코리아, 태성과 업무협약을 맺고 공동 개발에 착수한 지 1년도 채 되지 않아 거둔 성과다. 복합동박…",
+      "queued_at": "2026-12-30T07:29:49.787313+00:00"
+    },
+    "http://www.the-biz.co.kr/news/articleView.html?idxno=734364": {
+      "guid": "http://www.the-biz.co.kr/news/articleView.html?idxno=734364",
+      "title": "드론·로봇으로 눈 돌린 고려아연… 복합동박에 주목하는 이유",
+      "link": "http://www.the-biz.co.kr/news/articleView.html?idxno=734364",
+      "pub_date": "",
+      "description": "",
+      "match": "body",
+      "excerpt": "올 초 네오배터리머티리얼즈코리아, 태성과 공동 기술개발에 착수한 지 약 11개월 만이다. 내년 초 온산제련소에서 시험 비행을…",
+      "queued_at": "2026-12-30T07:29:49.787313+00:00"
     }
   }
 }
