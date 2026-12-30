@@ -877,6 +877,36 @@
       "match": "body",
       "excerpt": "지난 1월 네오배터리머티리얼즈코리아, 태성과 공동 기술개발을 위한 업무협약(MOU)을 체결한 지 1년도 채 되지 않아 거둔 성과…",
       "first_seen": "2026-12-29T18:32:28.309915+00:00"
+    },
+    "http://www.ferrotimes.com/news/articleView.html?idxno=52334": {
+      "guid": "http://www.ferrotimes.com/news/articleView.html?idxno=52334",
+      "title": "고려아연, 차세대 배터리 소재 '복합동박' 개발…산업용 드론 적용",
+      "link": "http://www.ferrotimes.com/news/articleView.html?idxno=52334",
+      "pub_date": "2026-12-30",
+      "description": "",
+      "match": "body",
+      "excerpt": "앞서 고려아연은 지난 1월 28일 온산제련소에서 네오배터리머티리얼즈코리아, 태성과 '드론·로봇용 복합동박 탑재 고성능 배터리 기술 개발'을 위한 업무협약(MOU)을…",
+      "first_seen": "2026-12-30T01:46:38.258688+00:00"
+    },
+    "https://www.handmk.com/news/articleView.html?idxno=46438": {
+      "guid": "https://www.handmk.com/news/articleView.html?idxno=46438",
+      "title": "고려아연, 드론용 차세대 배터리 소재 '복합동박' 개발",
+      "link": "https://www.handmk.com/news/articleView.html?idxno=46438",
+      "pub_date": "2026-12-30",
+      "description": "",
+      "match": "body",
+      "excerpt": "고려아연은 지난 1월 네오배터리머티리얼즈코리아, 태성과 기술개발 업무협약을 체결하고 복합동박 제조부터 배터리 제작까지 공동 연구를 진행했다…",
+      "first_seen": "2026-12-30T01:46:38.258688+00:00"
+    },
+    "https://biz.heraldcorp.com/article/10983680?ref=naver": {
+      "guid": "https://biz.heraldcorp.com/article/10983680?ref=naver",
+      "title": "고려아연, UNIST와 ‘호주산 그린수소’ 국내 도입 기술 개발…“탄소중...",
+      "link": "https://biz.heraldcorp.com/article/10983680?ref=naver",
+      "pub_date": "2026-12-30",
+      "description": "",
+      "match": "body",
+      "excerpt": "한편, 고려아연은 최근 복합동박을 적용한 배터리와 산업용 드론 시제품을 개발했다. 지난 1월 네오배터리머티리얼즈코리아, 태성과 공동 기술개발을 위한 업무협약을 맺은 지 1년도 채 되지 않아 소재 개발부터 배터리…",
+      "first_seen": "2026-12-30T01:46:38.258688+00:00"
     }
   },
   "nbm": {
@@ -3012,6 +3042,16 @@
       "match": "body",
       "excerpt": "고분자 필름 양면에 구리층 입혀 구리 사용량ㆍ무게 줄여 태성ㆍ네오배터리머티리얼즈코리아ㆍ아이온과 협력 고려아연이 배터리 소재인 복합동박을 개발해 산업용 드론 배터리에 적용한다. 고…",
       "queued_at": "2026-12-29T18:32:28.309950+00:00"
+    },
+    "https://biz.heraldcorp.com/article/10983680?ref=naver": {
+      "guid": "https://biz.heraldcorp.com/article/10983680?ref=naver",
+      "title": "고려아연, UNIST와 ‘호주산 그린수소’ 국내 도입 기술 개발…“탄소중...",
+      "link": "https://biz.heraldcorp.com/article/10983680?ref=naver",
+      "pub_date": "2026-12-30",
+      "description": "",
+      "match": "body",
+      "excerpt": "한편, 고려아연은 최근 복합동박을 적용한 배터리와 산업용 드론 시제품을 개발했다. 지난 1월 네오배터리머티리얼즈코리아, 태성과 공동 기술개발을 위한 업무협약을 맺은 지 1년도 채 되지 않아 소재 개발부터 배터리…",
+      "queued_at": "2026-12-30T01:46:38.258724+00:00"
     }
   }
 }
